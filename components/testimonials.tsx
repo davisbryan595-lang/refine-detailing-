@@ -75,7 +75,7 @@ export default function Testimonials() {
   }, [autoplay, testimonials.length])
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-background">
+    <section id="testimonials" className="py-20 px-4 md:px-8 bg-background">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -84,8 +84,8 @@ export default function Testimonials() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">Customer Testimonials</h2>
-          <p className="text-lg text-foreground/70">What our clients say about us</p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">What Our Customers Say</h2>
+          <p className="text-lg text-foreground/70">Real experiences from our valued clients</p>
         </motion.div>
 
         <div className="relative" onMouseEnter={() => setAutoplay(false)} onMouseLeave={() => setAutoplay(true)}>
