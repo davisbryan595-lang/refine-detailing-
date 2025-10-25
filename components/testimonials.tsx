@@ -128,6 +128,12 @@ export default function Testimonials() {
                   {/* Quote */}
                   <p className="text-lg md:text-xl mb-6 text-foreground/90 italic">"{testimonials[current].text}"</p>
 
+                  {/* Service & Date */}
+                  <div className="mb-4 text-sm text-foreground/60">
+                    <p className="font-medium text-primary">{testimonials[current].service}</p>
+                    <p>{testimonials[current].date}</p>
+                  </div>
+
                   {/* Name & Role */}
                   <div>
                     <p className="font-bold text-lg">{testimonials[current].name}</p>
