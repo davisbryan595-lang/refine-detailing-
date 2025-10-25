@@ -10,33 +10,33 @@ export default function Gallery() {
 
   const galleryItems = [
     {
-      before: "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1487754180144-351b8e29f7ff?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg",
+      after: "https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg",
       title: "Full Detail Transformation",
     },
     {
-      before: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/19988874/pexels-photo-19988874.jpeg",
+      after: "https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg",
       title: "Ceramic Coating Application",
     },
     {
-      before: "https://images.unsplash.com/photo-1487754180144-351b8e29f7ff?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg",
+      after: "https://images.pexels.com/photos/19988874/pexels-photo-19988874.jpeg",
       title: "Interior Deep Clean",
     },
     {
-      before: "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1487754180144-351b8e29f7ff?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg",
+      after: "https://images.pexels.com/photos/19988874/pexels-photo-19988874.jpeg",
       title: "Paint Protection Film",
     },
     {
-      before: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/19988874/pexels-photo-19988874.jpeg",
+      after: "https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg",
       title: "Wheel & Tire Detail",
     },
     {
-      before: "https://images.unsplash.com/photo-1487754180144-351b8e29f7ff?w=400&h=400&fit=crop",
-      after: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=400&fit=crop",
+      before: "https://images.pexels.com/photos/6872601/pexels-photo-6872601.jpeg",
+      after: "https://images.pexels.com/photos/19988874/pexels-photo-19988874.jpeg",
       title: "Engine Bay Detailing",
     },
   ]
