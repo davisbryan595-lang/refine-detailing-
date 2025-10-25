@@ -23,7 +23,7 @@ export default function About() {
             className="relative h-96 rounded-lg overflow-hidden"
           >
             <Image
-              src="https://images.unsplash.com/photo-1487754180144-351b8e29f7ff?w=600&h=600&fit=crop"
+              src="https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg"
               alt="Professional detailing work"
               fill
               className="object-cover"
