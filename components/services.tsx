@@ -46,7 +46,7 @@ export default function Services() {
   }
 
   return (
-    <section className="py-20 px-4 md:px-8 bg-background">
+    <section id="services" className="py-20 px-4 md:px-8 bg-background">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
