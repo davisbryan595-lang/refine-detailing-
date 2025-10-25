@@ -52,8 +52,14 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             onClick={() => scrollToSection("#hero")}
           >
-            <Link href="#" className="text-2xl font-bold text-primary cursor-pointer">
-              Refined
+            <Link href="#" className="cursor-pointer inline-block">
+              <Image
+                src="https://cdn.builder.io/api/v1/image/assets%2Fd262aa17ef624b1d94677905217b9bcb%2F6145a08b336e4e6b97103f53cf9e409b?format=webp&width=800"
+                alt="Refined Finish Auto Spa"
+                width={60}
+                height={60}
+                className="h-12 w-auto"
+              />
             </Link>
           </motion.div>
 
