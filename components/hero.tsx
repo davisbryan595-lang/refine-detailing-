@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion"
 import { ChevronDown } from "lucide-react"
-import Image from "next/image"
 
 export default function Hero() {
   const scrollToSection = (id: string) => {
@@ -11,18 +10,21 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section id="hero" className="relative h-screen w-full overflow-hidden pt-16">
       {/* HD Video Background */}
       <div className="absolute inset-0">
-        <Image
-          src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=1920&h=1080&fit=crop"
-          alt="Luxury car detailing"
-          fill
-          className="object-cover"
-          priority
-        />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          poster="https://images.pexels.com/photos/20051474/pexels-photo-20051474.jpeg"
+        >
+          <source src="https://videos.pexels.com/video-files/6159374/6159374-hd_1920_1080_30fps.mp4" type="video/mp4" />
+        </video>
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/60 to-background" />
       </div>
 
       {/* Parallax particles */}
