@@ -1,0 +1,152 @@
+"use client"
+
+import { useState, useEffect } from "react"
+import { motion, AnimatePresence } from "framer-motion"
+import { ChevronLeft, ChevronRight, Star } from "lucide-react"
+import Image from "next/image"
+
+export default function Testimonials() {
+  const [current, setCurrent] = useState(0)
+  const [autoplay, setAutoplay] = useState(true)
+
+  const testimonials = [
+    {
+      name: "Michael Johnson",
+      role: "Car Enthusiast",
+      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
+      text: "Refined Mobile Detailing transformed my car! The attention to detail is incredible. Highly recommend!",
+      rating: 5,
+    },
+    {
+      name: "Sarah Williams",
+      role: "Business Owner",
+      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
+      text: "Professional, punctual, and the results speak for themselves. My car looks showroom-ready!",
+      rating: 5,
+    },
+    {
+      name: "David Martinez",
+      role: "Luxury Car Owner",
+      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop",
+      text: "The ceramic coating service is worth every penny. My car has never looked better!",
+      rating: 5,
+    },
+    {
+      name: "Jessica Chen",
+      role: "Fleet Manager",
+      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop",
+      text: "We use Refined for all our company vehicles. Consistent quality and excellent service.",
+      rating: 5,
+    },
+  ]
+
+  useEffect(() => {
+    if (!autoplay) return
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % testimonials.length)
+    }, 5000)
+    return () => clearInterval(timer)
+  }, [autoplay, testimonials.length])
+
+  return (
+    <section className="py-20 px-4 md:px-8 bg-background">
+      <div className="max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">Customer Testimonials</h2>
+          <p className="text-lg text-foreground/70">What our clients say about us</p>
+        </motion.div>
+
+        <div className="relative" onMouseEnter={() => setAutoplay(false)} onMouseLeave={() => setAutoplay(true)}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.5 }}
+              className="bg-secondary/50 border-2 border-primary/30 rounded-xl p-8 md:p-12"
+            >
+              <div className="flex flex-col md:flex-row items-center gap-8">
+                {/* Profile Image */}
+                <div className="relative w-24 h-24 flex-shrink-0">
+                  <Image
+                    src={testimonials[current].image || "/placeholder.svg"}
+                    alt={testimonials[current].name}
+                    fill
+                    className="object-cover rounded-full"
+                  />
+                </div>
+
+                {/* Content */}
+                <div className="flex-1 text-center md:text-left">
+                  {/* Stars */}
+                  <div className="flex justify-center md:justify-start gap-1 mb-4">
+                    {Array.from({ length: testimonials[current].rating }).map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.1 }}
+                      >
+                        <Star className="w-5 h-5 fill-primary text-primary" />
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Quote */}
+                  <p className="text-lg md:text-xl mb-6 text-foreground/90 italic">"{testimonials[current].text}"</p>
+
+                  {/* Name & Role */}
+                  <div>
+                    <p className="font-bold text-lg">{testimonials[current].name}</p>
+                    <p className="text-primary text-sm">{testimonials[current].role}</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Navigation */}
+          <div className="flex justify-center gap-4 mt-8">
+            <motion.button
+              onClick={() => setCurrent((current - 1 + testimonials.length) % testimonials.length)}
+              className="p-3 bg-primary text-primary-foreground rounded-full hover:bg-primary/80"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
+            <div className="flex gap-2 items-center">
+              {testimonials.map((_, i) => (
+                <motion.button
+                  key={i}
+                  onClick={() => setCurrent(i)}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    i === current ? "bg-primary w-8" : "bg-primary/30"
+                  }`}
+                  whileHover={{ scale: 1.2 }}
+                />
+              ))}
+            </div>
+
+            <motion.button
+              onClick={() => setCurrent((current + 1) % testimonials.length)}
+              className="p-3 bg-primary text-primary-foreground rounded-full hover:bg-primary/80"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
