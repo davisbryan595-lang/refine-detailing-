@@ -64,8 +64,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+      <body className={`font-sans antialiased dark`}>
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
           <Navbar />
           {children}
         </ThemeProvider>
